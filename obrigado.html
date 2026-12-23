@@ -441,7 +441,7 @@ footer.rodape .marca span{color:var(--dourado-claro)}
      Preencha com e-mail real ou link do WhatsApp (https://wa.me/55...)
      para exibir contato direto de suporte na caixa abaixo.
      ============================================================ */
-  var SUPORTE_CONTATO = "";
+  var SUPORTE_CONTATO = "https://wa.me/5575998624099?text=" + encodeURIComponent("Olá! Acabei de comprar o Guia da Virada — Edição 2027 e preciso de ajuda com o recebimento no e-mail.");
   var SITE_URL = "https://guia.asterxbr.com/";
 
   var prefereReduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -464,7 +464,7 @@ footer.rodape .marca span{color:var(--dourado-claro)}
     var a = document.createElement("a");
     a.href = ehLink ? SUPORTE_CONTATO : ("mailto:" + SUPORTE_CONTATO);
     if (ehLink){ a.target = "_blank"; a.rel = "noopener noreferrer"; }
-    a.textContent = ehLink ? "Falar com o suporte" : SUPORTE_CONTATO;
+    a.textContent = ehLink ? "Falar no WhatsApp com o suporte" : SUPORTE_CONTATO;
     p.appendChild(a);
     boxSup.appendChild(p);
   }

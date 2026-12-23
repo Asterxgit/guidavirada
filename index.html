@@ -1310,7 +1310,7 @@ dialog#ampliar .moldura img{aspect-ratio:auto;max-height:74vh;width:100%;object-
      ============================================================ */
   var CHECKOUT_URL = "https://checkout.wiven.com.br/checkout/cmy0gl7f1036w01pqvqgbllig?offer=0B3V5HO&code=direct";
   var GARANTIA_DIAS = "";
-  var SUPORTE_CONTATO = "";
+  var SUPORTE_CONTATO = "https://wa.me/5575998624099?text=" + encodeURIComponent("Olá! Tenho uma dúvida sobre o Guia da Virada — Edição 2027.");
 
   var prefereReduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var animacaoPausada = prefereReduzido;
@@ -1331,7 +1331,7 @@ dialog#ampliar .moldura img{aspect-ratio:auto;max-height:74vh;width:100%;object-
     var a = document.createElement("a");
     a.href = href;
     if (ehLink){ a.target = "_blank"; a.rel = "noopener noreferrer"; }
-    a.textContent = ehLink ? "Falar com o suporte" : SUPORTE_CONTATO;
+    a.textContent = ehLink ? "Falar no WhatsApp com o suporte" : SUPORTE_CONTATO;
     elSup.appendChild(a);
     elSup.classList.add("ativo");
   }
