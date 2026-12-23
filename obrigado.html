@@ -106,14 +106,103 @@ main{flex:1;padding:22px 0 56px}
 }
 .card > *{position:relative;z-index:1}
 
-.selo-ok{
-  width:72px;height:72px;border-radius:50%;margin:0 auto 18px;
-  background:linear-gradient(180deg,#EEF3E8,#DDE7D3);
-  border:1.5px solid var(--salvia);color:var(--salvia);
+/* ---------- selo animado estilo Apple Pay (círculo + check desenhando + pulso + brilho dourado) ---------- */
+.selo-palco{
+  position:relative;width:104px;height:104px;margin:0 auto 14px;
   display:flex;align-items:center;justify-content:center;
-  box-shadow:0 0 0 8px rgba(102,123,89,.10),0 10px 24px rgba(102,123,89,.18)
 }
-.selo-ok svg{width:34px;height:34px}
+.selo-onda{
+  position:absolute;inset:8px;border-radius:50%;
+  border:2px solid rgba(102,123,89,.45);
+  opacity:0;transform:scale(.82);
+  animation:appleOnda 1.05s cubic-bezier(.16,1,.3,1) .55s forwards;
+  pointer-events:none;
+}
+.selo-ok{
+  position:relative;width:88px;height:88px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  transform:scale(.86);
+  animation:applePop .62s cubic-bezier(.34,1.56,.64,1) .12s forwards;
+}
+.selo-ok svg{
+  width:88px;height:88px;overflow:visible;
+  filter:drop-shadow(0 12px 24px rgba(102,123,89,.24));
+}
+.selo-fundo{
+  fill:url(#grad-selo-ok);
+  opacity:0;transform-origin:center;transform:scale(.85);
+  animation:appleFill .45s cubic-bezier(.22,1,.36,1) .42s forwards;
+}
+.selo-anel{
+  fill:none;stroke:var(--salvia);stroke-width:3.6;stroke-linecap:round;
+  stroke-dasharray:252;stroke-dashoffset:252;
+  transform-origin:center;transform:rotate(-90deg);
+  animation:appleDrawCircle .68s cubic-bezier(.65,0,.35,1) .05s forwards;
+}
+.selo-check{
+  fill:none;stroke:#FFFFFF;stroke-width:5.4;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:56;stroke-dashoffset:56;
+  animation:appleDrawCheck .42s cubic-bezier(.22,1,.36,1) .52s forwards;
+}
+.selo-faisca{
+  position:absolute;top:50%;left:50%;width:6px;height:6px;border-radius:50%;
+  background:var(--dourado-claro);opacity:0;pointer-events:none;
+  animation:appleSpark .85s cubic-bezier(.16,1,.3,1) .58s forwards;
+}
+.selo-faisca.lav{background:var(--lavanda);width:5px;height:5px}
+.selo-faisca:nth-child(3){--dx:-52px;--dy:-30px}
+.selo-faisca:nth-child(4){--dx:52px;--dy:-28px}
+.selo-faisca:nth-child(5){--dx:-44px;--dy:36px}
+.selo-faisca:nth-child(6){--dx:46px;--dy:34px}
+.selo-faisca:nth-child(7){--dx:0px;--dy:-56px}
+.selo-faisca:nth-child(8){--dx:-58px;--dy:4px}
+.selo-faisca:nth-child(9){--dx:58px;--dy:2px}
+.selo-faisca:nth-child(10){--dx:0px;--dy:54px}
+
+@keyframes appleDrawCircle{to{stroke-dashoffset:0}}
+@keyframes appleFill{to{opacity:1;transform:scale(1)}}
+@keyframes appleDrawCheck{to{stroke-dashoffset:0}}
+@keyframes applePop{
+  0%{transform:scale(.86)}
+  58%{transform:scale(1.07)}
+  100%{transform:scale(1)}
+}
+@keyframes appleOnda{
+  0%{opacity:.72;transform:scale(.92)}
+  100%{opacity:0;transform:scale(1.52)}
+}
+@keyframes appleSpark{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+  28%{opacity:1;transform:translate(calc(-50% + var(--dx) * .55),calc(-50% + var(--dy) * .55)) scale(1.1)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2)}
+}
+
+/* Entrada escalonada estilo iOS */
+.entra{
+  opacity:0;transform:translateY(14px);
+  animation:appleSobe .62s cubic-bezier(.22,1,.36,1) forwards;
+}
+.entra-1{animation-delay:.62s}
+.entra-2{animation-delay:.72s}
+.entra-3{animation-delay:.82s}
+.entra-4{animation-delay:.92s}
+.entra-5{animation-delay:1.02s}
+@keyframes appleSobe{to{opacity:1;transform:translateY(0)}}
+
+@media (prefers-reduced-motion:reduce){
+  .selo-ok{transform:none!important}
+  .selo-fundo{opacity:1!important;transform:none!important}
+  .selo-anel,.selo-check{stroke-dashoffset:0!important}
+  .selo-onda,.selo-faisca{display:none!important}
+  .entra{opacity:1!important;transform:none!important}
+}
+body.sem-animacao .selo-ok{transform:none!important}
+body.sem-animacao .selo-fundo{opacity:1!important;transform:none!important}
+body.sem-animacao .selo-anel,
+body.sem-animacao .selo-check{stroke-dashoffset:0!important}
+body.sem-animacao .selo-onda,
+body.sem-animacao .selo-faisca{display:none!important}
+body.sem-animacao .entra{opacity:1!important;transform:none!important}
 
 .eyebrow{
   display:inline-flex;align-items:center;gap:7px;
@@ -246,18 +335,39 @@ footer.rodape .marca span{color:var(--dourado-claro)}
 <main>
   <div class="wrap">
     <article class="card">
-      <div class="selo-ok" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
+      <div class="selo-palco" aria-hidden="true">
+        <span class="selo-onda"></span>
+        <div class="selo-ok">
+          <svg viewBox="0 0 92 92" role="img" aria-label="Compra aprovada">
+            <defs>
+              <linearGradient id="grad-selo-ok" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#78916A"/>
+                <stop offset="100%" stop-color="#586F4D"/>
+              </linearGradient>
+            </defs>
+            <circle class="selo-fundo" cx="46" cy="46" r="40"/>
+            <circle class="selo-anel" cx="46" cy="46" r="40"/>
+            <path class="selo-check" d="M29 47.5 L40.5 59 L63.5 34.5"/>
+          </svg>
+        </div>
+        <span class="selo-faisca"></span>
+        <span class="selo-faisca lav"></span>
+        <span class="selo-faisca"></span>
+        <span class="selo-faisca lav"></span>
+        <span class="selo-faisca lav"></span>
+        <span class="selo-faisca"></span>
+        <span class="selo-faisca"></span>
+        <span class="selo-faisca lav"></span>
       </div>
 
-      <span class="eyebrow">Pedido confirmado</span>
-      <h1>Obrigada! Sua virada de 2027 começa <em>com calma.</em></h1>
-      <p class="sub">Seu pedido do <strong>Guia da Virada — Edição 2027</strong> foi confirmado. O arquivo PDF digital será enviado para o <strong>e-mail que você informou no checkout</strong>.</p>
+      <span class="eyebrow entra entra-1">Compra aprovada</span>
+      <h1 class="entra entra-2">Obrigada! Sua virada de 2027 começa <em>com calma.</em></h1>
+      <p class="sub entra entra-3">Seu pedido do <strong>Guia da Virada — Edição 2027</strong> foi confirmado. O arquivo PDF digital será enviado para o <strong>e-mail que você informou no checkout</strong>.</p>
 
-      <div class="orn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg></div>
+      <div class="orn entra entra-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg></div>
 
-      <h2 class="passos-titulo">O que fazer agora</h2>
-      <ol class="passos">
+      <h2 class="passos-titulo entra entra-4">O que fazer agora</h2>
+      <ol class="passos entra entra-4">
         <li>
           <span class="n">1</span>
           <div>
