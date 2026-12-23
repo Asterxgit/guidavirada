@@ -1201,7 +1201,7 @@ dialog#ampliar .moldura img{aspect-ratio:auto;max-height:74vh;width:100%;object-
             </div>
             <p class="preco-nota">Sem mensalidade · Formas de pagamento exibidas no checkout</p>
 
-            <a class="btn btn-oferta" href="#oferta" id="btn-checkout" aria-describedby="checkout-aviso">
+            <a class="btn btn-oferta" href="https://checkout.wiven.com.br/checkout/cmy0gl7f1036w01pqvqgbllig?offer=0B3V5HO&amp;code=direct" id="btn-checkout">
               Receber o Guia da Virada — R$ 19,90
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
             </a>
@@ -1217,8 +1217,6 @@ dialog#ampliar .moldura img{aspect-ratio:auto;max-height:74vh;width:100%;object-
               <span id="garantia-texto"></span>
             </div>
           </div>
-
-          <p class="checkout-aviso" id="checkout-aviso" role="status">O link de pagamento está sendo conectado. Assim que a URL final do checkout for inserida na página, este botão levará direto para a compra.</p>
         </div>
       </div>
     </div>
@@ -1310,7 +1308,7 @@ dialog#ampliar .moldura img{aspect-ratio:auto;max-height:74vh;width:100%;object-
      - SUPORTE_CONTATO: e-mail ou link de WhatsApp real (ex.: "suporte@..." ou "https://wa.me/...")
      Enquanto vazios, nenhum dado fictício aparece na página pública.
      ============================================================ */
-  var CHECKOUT_URL = "";
+  var CHECKOUT_URL = "https://checkout.wiven.com.br/checkout/cmy0gl7f1036w01pqvqgbllig?offer=0B3V5HO&code=direct";
   var GARANTIA_DIAS = "";
   var SUPORTE_CONTATO = "";
 
@@ -1368,26 +1366,14 @@ dialog#ampliar .moldura img{aspect-ratio:auto;max-height:74vh;width:100%;object-
     }
   }
 
-  /* Configura o botão de checkout. */
+  /* Configura o botão de checkout com repasse automático de UTMs. */
   var btnCheckout = document.getElementById("btn-checkout");
-  var aviso = document.getElementById("checkout-aviso");
   if (btnCheckout){
     if (CHECKOUT_URL){
       btnCheckout.href = montarUrlCheckout(CHECKOUT_URL);
-      btnCheckout.removeAttribute("aria-describedby");
     }
-    btnCheckout.addEventListener("click", function(e){
+    btnCheckout.addEventListener("click", function(){
       track("begin_checkout", {price: 19.9, currency: "BRL"});
-      if (!CHECKOUT_URL){
-        e.preventDefault();
-        if (aviso){
-          aviso.classList.add("visivel");
-          if (window.gsap && !animacaoPausada){
-            window.gsap.fromTo(aviso, {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.35, ease: "power2.out"});
-          }
-          aviso.scrollIntoView({behavior:"smooth", block:"nearest"});
-        }
-      }
     });
   }
 
